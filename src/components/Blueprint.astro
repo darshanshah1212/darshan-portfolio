@@ -1,0 +1,74 @@
+---
+import Icon from './Icon.astro'
+---
+
+<div class="blueprint" aria-hidden="true">
+  <div class="draft">
+    <div class="draft-head">
+      <span class="window-dots"></span>
+      <span>Design review &nbsp; / &nbsp; Sample</span>
+    </div>
+    <div class="draft-sheet sketch">
+      <div class="mock-line"></div>
+      <strong>3 AM or 3 PM?</strong>
+      <div class="choices">
+        <span>AM</span>
+        <span>PM</span>
+      </div>
+      <svg
+        viewBox="0 0 360 140"
+        fill="none"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-width="2.6"
+      >
+        <path
+          pathLength="1"
+          class="trace"
+          d="M282 73C255 59 185 72 185 98S284 134 299 105Q319 71 261 69 M350 24Q311 28 299 61L297 44M299 61L316 53"
+        />
+      </svg>
+    </div>
+    <div class="draft-sheet code-sheet">
+      <b>API response</b>
+      <div>{'{'}</div>
+      <div>
+        &nbsp; "hour" <b>:</b> 3,
+      </div>
+      <div>
+        &nbsp; "period" <b>:</b> null,
+      </div>
+      <div>
+        &nbsp; "needs_input" <b>:</b> true
+      </div>
+      <div>{'}'}</div>
+    </div>
+    <div class="draft-sheet check-sheet">
+      {['3  →  Ask AM or PM', '25 PM  →  Invalid hour', '3 PM  →  Ready to review'].map((label, i) => (
+        <div class="check-line">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M7 12l3 3 7-7" pathLength="1" class="trace" />
+          </svg>
+          <span>{label}</span>
+          <b>0{i + 1}</b>
+        </div>
+      ))}
+    </div>
+    <div class="draft-sheet release-sheet">
+      <span>Friday · Studio B</span>
+      <strong>Design review</strong>
+      <div class="choices">
+        <span>AM</span>
+        <span class="picked">PM</span>
+      </div>
+      <b>3 PM · Ready for review</b>
+    </div>
+  </div>
+  <div class="test-phone">
+    <span></span>
+    <Icon name="exam" />
+    <b>Design review</b>
+    <small>Fri · 3 PM</small>
+  </div>
+</div>

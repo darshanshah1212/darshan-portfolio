@@ -1,0 +1,75 @@
+---
+import { toolkit, workflow } from '../content'
+import { toolStops, processStops } from '../scripts/score'
+import Icon from './Icon.astro'
+import Sheets from './Sheets.astro'
+import Blueprint from './Blueprint.astro'
+import '../styles/build.css'
+---
+
+<section class="scene split build skills" aria-label="My toolkit">
+  <div class="build-art">
+    <small>How I build · 01 / 02</small>
+    <h2>
+      My <em>toolkit.</em>
+    </h2>
+    <Sheets />
+    <div class="build-notes">
+      {toolkit.map((item) => (
+        <span>{item.description}</span>
+      ))}
+    </div>
+  </div>
+  <div class="build-list">
+    {toolkit.map((item, i) => (
+      <button
+        data-seek={toolStops[i]}
+        class="tool-row"
+        aria-label={item.name + '. ' + item.tools.join(', ') + '. ' + item.description}
+      >
+        <Icon name={item.icon} />
+        <span class="build-title">{item.name}</span>
+        <Icon name="right" />
+        <span class="tool-list">
+          {item.tools.map((tool) => (
+            <span>{tool}</span>
+          ))}
+        </span>
+      </button>
+    ))}
+    <button data-seek={processStops[0]} class="build-next">
+      See my workflow <Icon name="right" />
+    </button>
+  </div>
+</section>
+<section class="scene split build workflow" aria-label="My workflow">
+  <div class="build-art">
+    <small>How I build · 02 / 02</small>
+    <h2>
+      My <em>workflow.</em>
+    </h2>
+    <Blueprint />
+    <div class="build-notes">
+      {workflow.map((item) => (
+        <span>{item.example}</span>
+      ))}
+    </div>
+  </div>
+  <div class="build-list">
+    {workflow.map((item, i) => (
+      <button
+        data-seek={processStops[i]}
+        class="process-row"
+        aria-label={item.name + '. ' + item.description + ' ' + item.tools.join(', ')}
+      >
+        <small>0{i + 1}</small>
+        <span class="build-title">{item.name}</span>
+        <Icon name="right" />
+        <span class="process-tools">{item.tools.join(' · ')}</span>
+      </button>
+    ))}
+    <a class="build-next" href="/quick/#toolkit">
+      All tools &amp; skills <Icon name="out" />
+    </a>
+  </div>
+</section>

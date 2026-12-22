@@ -1,0 +1,273 @@
+---
+import Build from '../components/Build.astro'
+import Services from '../components/Services.astro'
+import Valley from '../components/Valley.astro'
+import Layout from '../components/Layout.astro'
+import Icon from '../components/Icon.astro'
+import Preview from '../components/Preview.astro'
+import { person as me, timeline, projects } from '../content'
+import { chapters, seeks, works, previews, toolStops } from '../scripts/score'
+import '../styles/film.css'
+import '../styles/work.css'
+const mail = 'mailto:' + me.email
+---
+
+<Layout>
+  <div id="track" aria-hidden="true"></div>
+  <main id="stage" tabindex="-1">
+    <Valley />
+    <header>
+      <a class="place" href="/" data-seek="0" aria-label="Darshan Shah, beginning">
+        <img src="/mark.svg" alt="" width="36" height="36" />
+        <span>{me.location}</span>
+      </a>
+      <nav aria-label="Main">
+        <button id="menu" aria-haspopup="dialog">
+          Chapters{' '}
+          <svg width="12" height="8" viewBox="0 0 12 8" fill="none" aria-hidden="true">
+            <path d="m1 1 5 5 5-5" stroke="currentColor" stroke-width="1.4" />
+          </svg>
+        </button>
+        <button class="jump" data-seek="15" data-section="1">
+          Services
+        </button>
+        <button class="jump tools-jump" data-seek={toolStops[0]} data-section="3">
+          Tools
+        </button>
+        <button class="jump" data-seek={works[0]} data-section="5">
+          Work
+        </button>
+        <a class="quick" href="/quick/">
+          Quick view
+        </a>
+        <a class="cv" href={me.resume} download aria-label="Download résumé (PDF)">
+          Résumé <Icon name="download" />
+        </a>
+      </nav>
+      <div class="hire">
+        {me.available && <span>Open to work</span>}
+        <a class="primary pill" href={mail} data-seek="100">
+          {me.available ? 'Hire me' : 'Contact'} <Icon name="out" />
+        </a>
+      </div>
+    </header>
+    <section id="home" class="scene">
+      <div class="eyebrow mono">{me.role}</div>
+      <h1>
+        <b>Darshan</b>{' '}
+        <em>
+          Shah<span>.</span>
+        </em>
+      </h1>
+      <p>{me.intro}</p>
+      <small>{me.location}</small>
+      <button id="explore" data-seek="15">
+        Scroll to explore <Icon name="down" />
+      </button>
+      <noscript>
+        <a class="pill primary" href="/quick/">
+          View portfolio <Icon name="right" />
+        </a>
+      </noscript>
+    </section>
+    <Services />
+    <section class="scene split sample">
+      <div>
+        <small>Interactive example · Scripted</small>
+        <h2>
+          One voice note.
+          <br />
+          One <em>question.</em>
+        </h2>
+        <p class="judgment">The most useful thing an AI can do here is ask.</p>
+      </div>
+      <div class="entries">
+        <article>
+          <div>
+            <small>Speech recognition</small>
+            <p>“Move the design review to Friday at three.”</p>
+            <div class="wave" aria-hidden="true">
+              {Array.from({ length: 58 }, (_, i) => (
+                <i style={`height:${8 + 90 * Math.abs(Math.sin(i * 0.17) * Math.cos(i * 2))}%`}></i>
+              ))}
+            </div>
+          </div>
+        </article>
+        <article>
+          <div>
+            <small>Image extraction</small>
+            <p>Design review · Studio B</p>
+          </div>
+        </article>
+        <article>
+          <div>
+            <small>Structured output</small>
+            <p>
+              Design review · Studio B<br />
+              Friday · 3 o’clock
+            </p>
+          </div>
+        </article>
+        <article>
+          <div>
+            <small>Validation</small>
+            <h3>
+              3 AM or 3 PM?
+              <svg viewBox="0 0 250 70" aria-hidden="true">
+                <path
+                  d="M200 8C108 -2 2 10 3 39S243 77 246 32Q246 4 167 4"
+                  pathLength="1"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                />
+              </svg>
+            </h3>
+          </div>
+        </article>
+      </div>
+    </section>
+    <Build />
+    {[0, 1].map((group) => (
+      <section class="scene split journey">
+        <div>
+          <small>My journey · 0{group + 1} / 02</small>
+          <h2>
+            {group === 0 ? (
+              <>
+                Learning the <em>craft.</em>
+              </>
+            ) : (
+              <>
+                Building <em>products.</em>
+              </>
+            )}
+          </h2>
+        </div>
+        <div class="entries">
+          {(group === 0 ? [0, 1, 2, 6] : [3, 4, 5]).map((i) => (
+            <article>
+              <div>
+                <small>
+                  {i === 4 ? 'Parallel role · ' : ''}
+                  {timeline[i][0]}
+                </small>
+                <h3>{timeline[i][1]}</h3>
+                <p>
+                  {timeline[i][2]}
+                  {i === 0 ? ' · Surat, Gujarat, India' : ''}
+                </p>
+                {i === 6 && <p>{timeline[i][3]}</p>}
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+    ))}
+    <section class="scene interlude">
+      <h2>
+        Here’s what I’ve <em>built.</em>
+      </h2>
+    </section>
+    {projects.map((project, i) => (
+      <section class="scene work">
+        <a
+          class="split"
+          href={`/work/${project.slug}/`}
+          data-project={i}
+          aria-label={'Explore project, ' + project.title}
+        >
+          <div class="caption">
+            <small>{project.role}</small>
+            <h2>{i === 3 ? 'Real-time messaging' : project.title}</h2>
+            {project.status && (
+              <div class:list={['project-status', { live: i === 0 }]}>{project.status}</div>
+            )}
+            <p>{project.teaser}</p>
+            <span class="pill primary">
+              <Icon name={project.action.icon} /> {project.cta}
+            </span>
+          </div>
+          <Preview index={i} />
+        </a>
+        <nav class="beats" aria-label={project.title + ' sample walkthrough'}>
+          {project.previewSteps.map(([label, result, icon], j) => (
+            <button data-seek={previews[i][j]}>
+              <Icon name={icon} /> {label}
+              <span class="sr">. {result}</span>
+            </button>
+          ))}
+        </nav>
+      </section>
+    ))}
+    <nav id="projects" aria-label="Selected work">
+      {works.map((p, i) => (
+        <button data-seek={p} aria-label={projects[i].title}>
+          0{i + 1}
+        </button>
+      ))}
+    </nav>
+    <section class="scene contact">
+      <small>{me.available ? 'Open to work · Darshan Shah' : 'Darshan Shah'}</small>
+      <h2>
+        What are you <em>building?</em>
+      </h2>
+      <p>{me.availability}</p>
+      <a class="email" href={mail}>
+        {me.email}
+      </a>
+      <div class="actions">
+        <a class="pill primary" href={mail}>
+          Email me <Icon name="out" />
+        </a>
+        <button class="pill" id="copy">
+          <span aria-live="polite">Copy email</span>
+          <Icon name="copy" />
+        </button>
+        <a href={me.github}>
+          GitHub <Icon name="out" />
+        </a>
+        <a class="cv" href={me.resume} download aria-label="Download résumé (PDF)">
+          Résumé <Icon name="download" />
+        </a>
+      </div>
+      <button id="replay" data-seek="0">
+        <Icon name="replay" /> Replay experience
+      </button>
+    </section>
+    <div class="eyebrow mono" id="bridge" aria-hidden="true"></div>
+    <footer>
+      <button id="chapter" aria-haspopup="dialog"></button>
+      <button id="next">
+        Next <Icon name="right" />
+      </button>
+    </footer>
+  </main>
+  <dialog id="chapters" aria-label="Chapters">
+    <button class="round dismiss" aria-label="Close chapters" autofocus>
+      <Icon name="close" />
+    </button>
+    <nav aria-label="Jump to chapter">
+      {chapters.map((name, i) => (
+        <button data-seek={seeks[i]}>
+          <small>0{i + 1}</small>
+          {name}
+          <Icon name="right" />
+        </button>
+      ))}
+    </nav>
+    <div class="shortcuts">
+      <a href="/quick/">Quick view</a>
+      <a href={me.resume} download>
+        Download résumé <Icon name="download" />
+      </a>
+      <a href={mail}>
+        Email <Icon name="out" />
+      </a>
+    </div>
+  </dialog>
+  <dialog id="detail" aria-label="Project case study"></dialog>
+  <script>
+    import '../scripts/film'
+  </script>
+</Layout>

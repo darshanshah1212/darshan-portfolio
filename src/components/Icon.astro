@@ -1,0 +1,51 @@
+---
+const paths = {
+  chart: 'M3 3v18h18M8 16v-5m5 5V5m5 11V8',
+  exam: 'M9 5H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3M9 3h6v4H9zM8 14l3 3 5-6',
+  chat: 'M21 11.5a9 9 0 0 1-13 8L3 21l1.5-5A9 9 0 1 1 21 11.5ZM8 10h8m-8 4h5',
+  mail: 'M4 4.5h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2ZM3 6l9 7 9-7',
+  send: 'M22 2 2 10l8.5 3.5L14 22zM10.5 13.5 22 2',
+  flag: 'M5 22V4c5-5 9 4 15-1v11c-6 5-10-4-15 1',
+  sync: 'M3 10a9 9 0 0 1 16-4l2 3m0-6v6h-6M21 14a9 9 0 0 1-16 4l-2-3m0 6v-6h6',
+  wallet: 'M19 8V4L5 6a2 2 0 0 0 0 4h16v11H5a2 2 0 0 1-2-2V8m18 5h-5v5h5',
+  missing: 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M8 12h8',
+  loss: 'M2 6l7 7 5-5 8 9m-7 0h7v-7',
+  gain: 'M2 18l7-7 5 5 8-9m-7 0h7v7',
+  mic: 'M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0zM5 10v2a7 7 0 0 0 14 0v-2m-7 9v3',
+  start: 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M10 8l6 4-6 4z',
+  code: 'M7 7l-5 5 5 5M17 7l5 5-5 5M14 4l-4 16',
+  compose: 'M4 15 17 2l5 5L9 20l-6 1zM14 5l5 5',
+  inbox: 'M3 14 6 4h12l3 10v6H3zM3 14h5l2 3h4l2-3h5',
+  split: 'M10 3a9 9 0 1 0 11 11H10zM14 2v8h8a9 9 0 0 0-8-8Z',
+  mobile:
+    'M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2ZM12 6v8m-3-3 3 3 3-3m-4 7h2',
+  download: 'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5',
+  out: 'M5 19 19 5M6 5h13v13',
+  down: 'M12 2v19m-8-8 8 8 8-8',
+  right: 'M2 12h19m-8-8 8 8-8 8',
+  left: 'M22 12H3m8 8-8-8 8-8',
+  menu: 'M2 8h20M2 15h14',
+  close: 'M4 4l16 16m0-16L4 20',
+  globe: 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2c6 5 6 15 0 20-6-5-6-15 0-20',
+  copy: 'M9 9h12v12H9zM5 15H3V3h12v2',
+  replay: 'M3 11a9 9 0 1 1 3 8M3 4v7h7',
+  grid: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+}
+interface Props {
+  name: keyof typeof paths | 'play'
+}
+const { name } = Astro.props
+---
+
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+  {name === 'play' ? (
+    <g stroke="none">
+      <path fill="#4285f4" d="M3.5 1.9Q3 2.4 3 3.6v16.8q0 1.2.5 1.7L14 12Z" />
+      <path fill="#34a853" d="M3.5 1.9Q4.3 1 5.8 1.8L17.4 8.5 13.8 12Z" />
+      <path fill="#ea4335" d="M3.5 22.1q.8.9 2.3.1l11.6-6.7-3.6-3.6Z" />
+      <path fill="#fbbc04" d="M17.4 8.5 21 10.6q2.3 1.4 0 2.8l-3.6 2.1-3.7-3.5Z" />
+    </g>
+  ) : (
+    <path d={paths[name]} />
+  )}
+</svg>

@@ -1,0 +1,404 @@
+---
+interface Props {
+  index: number
+}
+const { index: i } = Astro.props
+const icons = [
+  'M4 7h16v14H4zM8 7V5a4 4 0 0 1 8 0v2M8 12a4 4 0 0 0 8 0',
+  'M3 20V4m0 16h18M6 15l5-6 4 4 6-9',
+  'M6 4H3v17h18V4h-3M8 2h8v5H8zm0 12 3 3 5-6',
+  'M3 16V6Q3 3 6 3H18Q21 3 21 6V15Q21 18 18 18H9L3 22Z',
+]
+const labels = ['Shared expenses', 'Ad performance', 'Recruiter dashboard', 'Group chat']
+const descriptions = [
+  'A voice note becomes a ₹600 dinner split three ways and synced to the web.',
+  'A missing revenue report arrives. Return on ₹1,200 of spend changes from unavailable to 0.75× to 1.25×.',
+  'Two Python topics finish. The recruiter receives the score and a tab switch flag for review.',
+  'A draft travels from one browser to another in a group chat.',
+]
+const shares = [
+  ['You', 300, '#ad4428'],
+  ['Member 2', 200, '#d78e5d'],
+  ['Member 3', 100, '#798679'],
+] as const
+---
+
+<figure class="mock walkthrough" aria-label={'Illustration with sample data. ' + descriptions[i]}>
+  <svg class="app-drawing" viewBox="0 0 600 400" aria-hidden="true">
+    <defs>
+      <filter id={'shade' + i} x="-18%" y="-20%" width="136%" height="148%">
+        <feDropShadow dx="0" dy="8" stdDeviation="11" flood-color="#44200e" flood-opacity=".1" />
+      </filter>
+      <g id={'check' + i}>
+        <path
+          d="m-7 0 5 5 10-11"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </g>
+    </defs>
+    {i !== 3 && (
+      <>
+        <rect
+          class="frame"
+          x="11"
+          y="25"
+          width={i === 0 ? 427 : 578}
+          height="345"
+          rx="20"
+          filter={'url(#shade' + i + ')'}
+        />
+        <path
+          d={icons[i]}
+          stroke="#ac462a"
+          stroke-width="2"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+          fill="none"
+          transform="translate(37 47)"
+        />
+        <text x="74" y="66" class="heavy">
+          {labels[i]}
+        </text>
+        <path d={i === 0 ? 'M11 91h390' : 'M11 91h578'} class="rule" />
+      </>
+    )}
+    {i === 0 && (
+      <>
+        <g class="pending">
+          <text x="38" y="133" class="dim">
+            Dinner
+          </text>
+          <text x="36" y="190" class="amount">
+            ₹600
+          </text>
+          <path d="M38 220H361" class="rule" />
+          <g class="voice" stroke-linecap="round" stroke-width="4">
+            {Array.from({ length: 46 }, (_, k) => (
+              <path class="voice-stroke" d={`M${41 + k * 7} 263v-1`} stroke="#ac462a" />
+            ))}
+          </g>
+          <text x="38" y="333" class="dim">
+            “Dinner, six hundred rupees.”
+          </text>
+        </g>
+        <g class="allocated">
+          <text x="37" y="133" class="heavy">
+            Dinner
+          </text>
+          <g transform="translate(120 239) rotate(-90)" stroke-width="17" fill="none">
+            <circle r="72" stroke="#f1ebe2" />
+            {shares.map(([, amount, stroke], j) => (
+              <circle
+                class="portion"
+                r="72"
+                pathLength="600"
+                stroke={stroke}
+                stroke-dasharray={`${amount - 5} 600`}
+                transform={`rotate(${[0, 180, 300][j]})`}
+              />
+            ))}
+          </g>
+          <text x="120" y="247" text-anchor="middle" class="heavy" style="font-size:29px">
+            ₹600
+          </text>
+          {shares.map(([name, amount, fill], j) => (
+            <g transform={`translate(226 ${169 + j * 62})`}>
+              <circle cx="0" cy="0" r="6" fill={fill} />
+              <text x="15" y="6" class="dim">
+                {name}
+              </text>
+              <text x="15" y="30" class="heavy">
+                ₹{amount}
+              </text>
+            </g>
+          ))}
+          <g class="sync-label" transform="translate(253 127)" color="#496753">
+            <use href="#check0" />
+            <text x="15" y="6" class="green">
+              Synced
+            </text>
+          </g>
+        </g>
+        <g class="handset">
+          <rect
+            x="374"
+            y="9"
+            width="199"
+            height="373"
+            rx="31"
+            fill="#33332e"
+            stroke="#171712"
+            stroke-width="2"
+            filter="url(#shade0)"
+          />
+          <rect x="380" y="15" width="187" height="361" rx="27" fill="#242520" />
+          <g text-anchor="middle" fill="#fffaf0">
+            <path d="M451 31h45" stroke="#10110d" stroke-width="8" stroke-linecap="round" />
+            <text x="474" y="76" class="heavy">
+              Traxpend
+            </text>
+            <g class="recorder">
+              <circle cx="474" cy="165" r="58" fill="none" stroke="#de9a79" opacity=".36" />
+              <circle cx="474" cy="165" r="44" fill="#ac462a" />
+              <g fill="none" stroke="#fffaf0" stroke-width="3" stroke-linecap="round">
+                <rect x="466" y="145" width="16" height="29" rx="8" />
+                <path d="M459 162a15 15 0 0 0 30 0m-15 16v8m-6 0h12" />
+              </g>
+            </g>
+            <g class="receipt">
+              <text x="474" y="150">
+                Dinner
+              </text>
+              <text x="474" y="196" style="font-size:38px" class="heavy">
+                ₹600
+              </text>
+            </g>
+            <g>
+              <circle
+                class="sync-ring"
+                cx="474"
+                cy="164"
+                r="48"
+                stroke="#97be9e"
+                stroke-width="4"
+                fill="none"
+                stroke-dasharray="1"
+                pathLength="1"
+                transform="rotate(-90 474 164)"
+              />
+              <path
+                class="confirm"
+                d="M452 164l15 15 30-33"
+                stroke="#bce2c0"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="5"
+                fill="none"
+                pathLength="1"
+                stroke-dasharray="1"
+              />
+            </g>
+            <text class="mobile-state" x="474" y="256">
+              Voice note
+            </text>
+            <rect x="399" y="288" width="150" height="48" rx="24" fill="#ac462a" class="save-fill" />
+            <text x="474" y="319" class="save-label">
+              Review split
+            </text>
+            <circle cx="474" cy="165" r="68" data-preview="next" />
+            <rect x="391" y="272" width="166" height="78" rx="29" data-preview="next" />
+            <path d="M444 360h60" stroke="#c3c2bc" stroke-width="4" stroke-linecap="round" />
+          </g>
+        </g>
+      </>
+    )}
+    {i === 1 && (
+      <>
+        <defs>
+          <linearGradient id="inkWash" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ce6440" stop-opacity=".28" />
+            <stop offset="1" stop-color="#ce6440" stop-opacity=".015" />
+          </linearGradient>
+          <clipPath id="plot-edge">
+            <rect class="chart-window" x="34" y="179" width="530" height="153" />
+          </clipPath>
+        </defs>
+        <text x="558" y="65" text-anchor="end" class="feed dim">
+          Today
+        </text>
+        <text x="38" y="128" class="dim">
+          Return on ad spend
+        </text>
+        <text x="36" y="179" class="amount roas">
+          —
+        </text>
+        <text x="558" y="128" text-anchor="end" class="dim">
+          Revenue
+        </text>
+        <text x="558" y="170" text-anchor="end" class="money heavy">
+          Missing
+        </text>
+        {[194, 234, 274, 314].map((y) => (
+          <path d={`M40 ${y}H556`} class="rule" />
+        ))}
+        <path d="M40 218H556" stroke="#65635c" stroke-dasharray="6 5" stroke-width="1.8" />
+        <g clip-path="url(#plot-edge)">
+          <path class="area" fill="url(#inkWash)" />
+          <path class="trend" stroke="#ac462a" fill="none" stroke-width="4" stroke-linejoin="round" />
+        </g>
+        <g class="waiting" transform="translate(299 266)">
+          <rect x="-99" y="-24" width="198" height="48" rx="24" fill="#f6ede2" />
+          <circle cx="-72" cy="0" r="10" stroke="#ac462a" stroke-width="2" fill="none" />
+          <path d="M-72 -6v6l4 3" fill="none" stroke="#ac462a" stroke-width="2" stroke-linecap="round" />
+          <text x="-50" y="6" fill="#8b4227" font-size="18">
+            Awaiting report
+          </text>
+        </g>
+        <circle class="reading" r="8" fill="#ac462a" stroke="#fffefa" stroke-width="3" />
+        {[0, 1, 2].map((n) => (
+          <rect data-preview={n} x={36 + n * 176} y="190" width="176" height="130" rx="9" />
+        ))}
+        <path d="M40 342h22" stroke="#65635c" stroke-width="2" stroke-dasharray="6 4" />
+        <text x="73" y="349" class="dim">
+          Spend ₹1,200
+        </text>
+        <circle r="5" cx="435" cy="342" fill="#ac462a" />
+        <text x="451" y="349" class="dim">
+          Revenue
+        </text>
+      </>
+    )}
+    {i === 2 && (
+      <>
+        <g transform="translate(491 59)">
+          <circle r="5" fill="#577358" />
+          <text x="15" y="7" class="green">
+            Live
+          </text>
+        </g>
+        <text x="39" y="137" class="heavy">
+          Python
+        </text>
+        <text x="558" y="137" class="dim status" text-anchor="end">
+          In progress
+        </text>
+        <g transform="translate(137 244)">
+          <circle r="74" fill="none" stroke="#f0ebe2" stroke-width="14" />
+          <circle
+            class="completion"
+            r="74"
+            stroke="#aa4428"
+            stroke-width="14"
+            stroke-linecap="round"
+            transform="rotate(-90)"
+            pathLength="10"
+            stroke-dasharray="10"
+            fill="none"
+          />
+          <text class="answered heavy" y="4" text-anchor="middle">
+            0/10
+          </text>
+          <text y="31" text-anchor="middle" class="dim">
+            Answered
+          </text>
+        </g>
+        {['Functions', 'Lists'].map((name, j) => (
+          <g transform={`translate(263 ${184 + j * 66})`}>
+            <text y="5">{name}</text>
+            <text x="291" y="5" text-anchor="end" class="heavy grade">
+              —
+            </text>
+            <path d="M0 26H290" stroke="#ede8df" stroke-width="9" stroke-linecap="round" />
+            <path
+              class="topic"
+              d="M0 26H290"
+              stroke={j ? '#55745d' : '#b45132'}
+              pathLength="1"
+              stroke-dasharray="1"
+              stroke-width="9"
+              stroke-linecap="round"
+            />
+            <rect data-preview={j + 1} x="-13" y="-25" width="318" height="65" rx="10" />
+          </g>
+        ))}
+        <circle data-preview="next" cx="137" cy="244" r="80" />
+        <g class="flag">
+          <path
+            d="M263 336v-25q7-6 14-1t12-1v15q-6 6-12 1t-14 1"
+            fill="#ad4529"
+            stroke="#ad4529"
+            stroke-width="2"
+          />
+          <text x="299" y="330" fill="#92442d">
+            Tab switch
+          </text>
+        </g>
+        <text x="555" y="332" text-anchor="end" class="result heavy">
+          9/10
+        </text>
+      </>
+    )}
+    {i === 3 && (
+      <>
+        <path
+          d="M233 190C278 190 322 190 367 190"
+          stroke="#be9c83"
+          stroke-dasharray="4 6"
+          fill="none"
+          stroke-width="2"
+        />
+        {[0, 1].map((j) => (
+          <g transform={`translate(${j ? 337 : 7} ${j ? 45 : 15})`}>
+            <rect class="frame" width="256" height="336" rx="24" filter="url(#shade3)" />
+            <path d="M0 70H256M0 265H256" class="rule" />
+            <circle cx="35" cy="35" r="19" fill={j ? '#e6ede5' : '#f2e4d7'} />
+            <path d="M25 30h20m-20 9h12" stroke="#574e44" stroke-width="2.5" stroke-linecap="round" />
+            <circle cx="49" cy="48" r="6.5" stroke="#fffefa" stroke-width="2" fill="#58815e" />
+            <text x="68" y="42" class="heavy">
+              {j ? 'Team' : 'You'}
+            </text>
+            <rect
+              x={j ? 16 : 72}
+              y="97"
+              width="168"
+              height="52"
+              rx="17"
+              fill={j ? '#f1ede6' : '#353730'}
+            />
+            <text x={j ? 31 : 87} y="130" fill={j ? '#333329' : '#fffefa'}>
+              Build is ready.
+            </text>
+            <g class={j ? 'received' : 'outgoing'}>
+              <rect
+                x={j ? 16 : 40}
+                y="162"
+                width="200"
+                height="52"
+                rx="17"
+                fill={j ? '#f0ded0' : '#ac462a'}
+              />
+              <text x={j ? 30 : 54} y="195" fill={j ? '#77351f' : '#fffefa'}>
+                Ready to review?
+              </text>
+            </g>
+            <rect x="16" y="279" width="224" height="43" rx="22" fill="#f4f1eb" />
+            <text x="30" y="307" class={j ? 'dim' : 'draft'}>
+              {j ? 'Message' : 'Ready to review?'}
+            </text>
+            <g class={j ? 'reply-arrow' : 'send-arrow'}>
+              <circle cx="218" cy="300" r="18" fill={j ? '#dedbd3' : '#ac462a'} />
+              <path
+                d="M218 309v-18m-7 8 7-8 7 8"
+                stroke={j ? '#55554c' : '#fffefa'}
+                fill="none"
+                stroke-width="2"
+              />
+            </g>
+          </g>
+        ))}
+        <circle data-preview="send" cx="225" cy="315" r="39" />
+        <g class="packet" data-preview="2">
+          <circle r="21" fill="#aa432a" />
+          <path
+            d="m-11 0 22-10-8 21-4-8zm10 3 12-13"
+            stroke="#fffefa"
+            stroke-width="1.65"
+            fill="none"
+            stroke-linejoin="round"
+          />
+        </g>
+        <g class="delivered" transform="translate(145 255)" color="#496753">
+          <use href="#check3" transform="translate(-17 -4) scale(.8)" />
+          <text x="0" y="2" class="green">
+            Delivered
+          </text>
+        </g>
+      </>
+    )}
+  </svg>
+  <figcaption>Illustration · Sample data</figcaption>
+</figure>

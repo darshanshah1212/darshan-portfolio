@@ -1,0 +1,21 @@
+---
+import Layout from '../../components/Layout.astro'
+import Case from '../../components/Case.astro'
+import { projects } from '../../content'
+export function getStaticPaths() {
+  return projects.map(({ slug }, index) => ({ params: { slug }, props: { index } }))
+}
+const { index } = Astro.props
+const p = projects[index]
+---
+
+<Layout title={p.title + ' — Darshan Shah'} description={p.overview}>
+  <Case index={index} />
+</Layout>
+<script>
+  import '../../scripts/demo'
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !document.querySelector('dialog[open]'))
+      document.querySelector<HTMLAnchorElement>('.close')?.click()
+  })
+</script>

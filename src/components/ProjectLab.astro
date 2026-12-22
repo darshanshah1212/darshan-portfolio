@@ -1,0 +1,84 @@
+---
+import Icon from './Icon.astro'
+interface Props {
+  index: number
+}
+const { index } = Astro.props
+---
+
+{index === 0 && (
+  <div class="lab bill-lab" data-lab="bill">
+    <div class="lab-top">
+      <small>Try it · Sample dinner</small>
+      <strong>₹600</strong>
+    </div>
+    <h3>One bill, two roommates.</h3>
+    <p>You paid for dinner. Slide to change your share, then record a partial repayment.</p>
+    <div class="lab-bar" aria-hidden="true">
+      <i></i>
+    </div>
+    <div class="lab-values">
+      <span>
+        Your share <b data-own>₹350</b>
+      </span>
+      <span>
+        Their share <b data-other>₹250</b>
+      </span>
+    </div>
+    <label>
+      Your share
+      <input
+        aria-label="Your dinner share in rupees"
+        type="range"
+        min="0"
+        max="600"
+        value="350"
+        step="25"
+      />
+    </label>
+    <button class="pill" data-pay aria-pressed="false">
+      <Icon name="wallet" /> <span>Record ₹100 repaid</span>
+    </button>
+    <div class="lab-total" aria-live="polite">
+      They owe you ₹250.
+    </div>
+  </div>
+)}
+{index === 1 && (
+  <div class="lab budget-lab" data-lab="budget">
+    <div class="lab-top">
+      <small>Budget simulator · Sample</small>
+      <strong>₹10,000</strong>
+    </div>
+    <h3>Where would you put the next rupee?</h3>
+    <p>
+      Move budget between two channels. This illustration holds their returns fixed so you can compare
+      allocations.
+    </p>
+    <div class="lab-bar" aria-hidden="true">
+      <i></i>
+    </div>
+    <div class="lab-values">
+      <span>
+        Channel A · 0.75× <b data-own>₹5,000</b>
+      </span>
+      <span>
+        Channel B · 1.25× <b data-other>₹5,000</b>
+      </span>
+    </div>
+    <label>
+      Spend on A
+      <input
+        aria-label="Spend on channel A in rupees"
+        type="range"
+        min="0"
+        max="10000"
+        value="5000"
+        step="500"
+      />
+    </label>
+    <div class="lab-total" aria-live="polite">
+      ₹10,000 revenue · Break-even
+    </div>
+  </div>
+)}

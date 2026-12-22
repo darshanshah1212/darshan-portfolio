@@ -1,0 +1,45 @@
+---
+import Guide from './Guide.astro'
+import { person } from '../content'
+import '../styles/base.css'
+import font from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url'
+const { title = person.name + ' — ' + person.role, description = person.summary } = Astro.props
+const url = new URL(Astro.url.pathname, Astro.site)
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <link rel="icon" href="/mark.svg" type="image/svg+xml" />
+    <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
+    <meta property="og:title" content={title} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={url} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL('/cover.jpg', Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'Person',
+        name: person.name,
+        jobTitle: person.role,
+        url: Astro.site,
+        email: person.email,
+        sameAs: [person.github],
+        homeLocation: person.location,
+        knowsAbout: ['Python', 'Generative AI', 'Django', 'React Native'],
+      })}
+    />
+  </head>
+  <body>
+    <slot />
+    {Astro.url.pathname.replace(/\/$/, '') !== '/resume' && <Guide />}
+  </body>
+</html>

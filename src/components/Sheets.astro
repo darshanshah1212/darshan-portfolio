@@ -1,0 +1,27 @@
+<svg
+  class="sheets"
+  viewBox="0 0 350 322"
+  stroke="currentColor"
+  stroke-width="1.65"
+  stroke-linejoin="round"
+  stroke-linecap="round"
+  fill="none"
+  aria-hidden="true"
+>
+  <path d="M174 13V305M41 69V245M309 69V245" stroke-dasharray="1 6" opacity=".45" />
+  {[3, 2, 1, 0].map((i) => (
+    <g class="layer">
+      <path d="M41 162v7l134 67 134-67v-7Z" fill="url(#hatch)" />
+      <path d="M41 162l134-67 134 67-134 67Z" fill="#f9f6ef" />
+      <path d="M41 162l134-67 134 67-134 67Z" fill="currentColor" fill-opacity="var(--lit)" />
+      <g transform="matrix(1 .5 -1 .5 175 118)" stroke-width="2.25">
+        {i === 0 && (
+          <path d="M0 0H88V88H0ZM0 18H88M11 9h1m6 0h1m6 0h1M11 32H44V76H11ZM54 34H77M54 44H69M54 54H76" />
+        )}
+        {i === 1 && <path d="M27 24L7 44 27 64M61 24L81 44 61 64M53 16L35 72" />}
+        {i === 2 && <path d="M44 3Q47 41 85 44Q47 47 44 85Q41 47 3 44Q41 41 44 3Z" />}
+        {i === 3 && [7, 36, 65].map((y) => <rect x="4" y={y} width="80" height="16" rx="4" />)}
+      </g>
+    </g>
+  ))}
+</svg>

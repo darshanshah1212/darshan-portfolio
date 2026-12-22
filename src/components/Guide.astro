@@ -1,0 +1,56 @@
+---
+import Pip from './Pip.astro'
+import Icon from './Icon.astro'
+import '../styles/guide.css'
+---
+
+<aside id="guide" hidden aria-label="Portfolio guide">
+  <button
+    id="pip-launch"
+    aria-label="Ask Pip about Darshan"
+    aria-describedby="pip-line"
+    aria-haspopup="dialog"
+    aria-controls="pip-chat"
+  >
+    <span class="pip-bubble">
+      <b>
+        Ask Pip <Icon name="out" />
+      </b>
+      <span id="pip-line">Hi! I’m Darshan’s guide.</span>
+    </span>
+    <Pip />
+  </button>
+  <dialog id="pip-chat" aria-labelledby="pip-title">
+    <div class="pip-bar">
+      <Pip />
+      <div>
+        <h2 id="pip-title">Ask Pip</h2>
+        <span>Darshan’s portfolio guide</span>
+      </div>
+      <button class="round" id="pip-close" aria-label="Close chat" autofocus>
+        <Icon name="close" />
+      </button>
+    </div>
+    <div id="pip-log" role="log" aria-label="Conversation" aria-live="polite" tabindex="0"></div>
+    <div id="pip-prompts" aria-label="Suggested questions"></div>
+    <form id="pip-form">
+      <input
+        id="pip-query"
+        type="text"
+        maxlength="400"
+        aria-label="Ask about Darshan"
+        placeholder="Ask about Darshan…"
+        required
+        autocomplete="off"
+      />
+      <button class="round primary" aria-label="Send question">
+        <Icon name="right" />
+      </button>
+    </form>
+    <div class="pip-foot">Answers from this portfolio · Chat stays on this device</div>
+  </dialog>
+</aside>
+<script>
+  import { startGuide } from '../scripts/guide'
+  startGuide()
+</script>

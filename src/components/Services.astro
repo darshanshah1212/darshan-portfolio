@@ -1,0 +1,278 @@
+---
+import { services } from '../content'
+import { marks } from '../scripts/score'
+import Icon from './Icon.astro'
+const stops = [marks.generative, marks.automation, marks.product]
+---
+
+<section class="scene split services">
+  <div>
+    <small>Services</small>
+    <h2>
+      What I can build <em>for you.</em>
+    </h2>
+    {services.map(([name, desc], i) => (
+      <button class="service" data-seek={stops[i]}>
+        <small>0{i + 1}</small>
+        <span>{name}</span>
+        <Icon name="right" />
+        <span class="line">{desc}</span>
+      </button>
+    ))}
+    <button class="discuss" data-seek="100">
+      Discuss a project <Icon name="out" />
+    </button>
+  </div>
+  <div class="illustration" aria-hidden="true">
+    <svg
+      viewBox="0 0 500 360"
+      fill="none"
+      stroke="#302d26"
+      stroke-width="1.6"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <defs>
+        <pattern
+          id="hatch"
+          width="5"
+          height="5"
+          patternUnits="userSpaceOnUse"
+          patternTransform="rotate(35)"
+        >
+          <path d="M0 0V5" stroke-width="1" />
+        </pattern>
+        <pattern id="stipple" width="6" height="6" patternUnits="userSpaceOnUse">
+          <circle cx="3" cy="3" r=".8" fill="#aa432a" stroke="none" />
+        </pattern>
+        <g id="dial">
+          {Array.from({ length: 60 }, (_, i) => (
+            <path d={i % 5 ? 'M0 -144v3' : 'M0 -144v8'} transform={`rotate(${6 * i})`} />
+          ))}
+        </g>
+      </defs>
+      <circle cx="250" cy="180" r="156" stroke-opacity=".18" />
+      <g class="dial" stroke="#ac4427">
+        <use href="#dial" x="250" y="180" />
+      </g>
+      <path d="M10 180H490M250 9V351" stroke-width="1" stroke-dasharray="1 6" opacity=".45" />
+      <g class="plate">
+        <g class="float">
+          <circle cx="250" cy="180" r="116" fill="url(#stipple)" stroke="none" />
+          <g transform="rotate(9 330 180)">
+            <rect x="261" y="81" rx="6" width="145" height="205" fill="url(#hatch)" />
+            <path d="M253 73H362L398 109V278H253Z" fill="#fffdf6" />
+            <path d="M362 73V109H398M275 113H335M275 128H316M275 215H375M275 229H353M275 243H370" />
+            <circle cx="382" cy="256" r="31" fill="#ab4529" stroke="#ab4529" />
+            <path class="draw" pathLength="1" d="m367 256 10 10 20-22" stroke="#fff" stroke-width="3" />
+          </g>
+        </g>
+        <rect x="62" y="119" width="142" height="120" rx="60" fill="#f9f6ef" stroke="none" />
+        <g stroke="#ac4427" stroke-width="3">
+          {Array.from({ length: 55 }, (_, i) => (
+            <path class="sound" d={`M${42 + i * 6} 180v-1`} />
+          ))}
+        </g>
+        <path
+          d="M40 255H210m-9-6 9 6-9 6"
+          stroke="#ac4427"
+          stroke-width="1.5"
+          class="draw"
+          pathLength="1"
+        />
+      </g>
+      <g class="plate">
+        <path
+          d="M85 117H191Q210 117 210 136V223Q210 244 231 244H375M85 244H155Q174 244 174 225V180H375"
+          stroke="#9d6b4e"
+          stroke-dasharray="3 5"
+        />
+        {[117, 244].map((y, i) => (
+          <g transform={`translate(82 ${y}) rotate(${i ? 7 : -7})`}>
+            <rect x="-32" y="-32" width="76" height="76" rx="8" fill="url(#hatch)" />
+            <rect x="-38" y="-38" width="76" height="76" rx="8" fill="#fffdf6" />
+            {i ? (
+              <path d="M-21 -15H21M-21 -5H7M-21 5H21M-21 15H4" />
+            ) : (
+              <path d="M-21 -15H21V15H-21ZM-21 -15 0 2 21-15" />
+            )}
+          </g>
+        ))}
+        <g class="float">
+          <rect x="312" y="105" width="145" height="166" rx="7" fill="url(#hatch)" />
+          <rect x="304" y="97" width="145" height="166" rx="7" fill="#fffdf6" />
+          <path d="M321 118h49M321 128h28M325 234H428" />
+          {[31, 52, 44, 76, 65].map((h, i) => (
+            <rect
+              class="barplot"
+              x={328 + i * 21}
+              y={234 - h}
+              width="12"
+              height={h}
+              fill={i === 3 ? '#ac4427' : 'url(#hatch)'}
+            />
+          ))}
+        </g>
+        <circle cx="210" cy="180" r="49" fill="#f9f6ef" stroke="none" />
+        <g class="cog" stroke="#a64326">
+          {Array.from({ length: 12 }, (_, i) => (
+            <path
+              d="M-10 -32L-7-42H7L10-32L17-28.7"
+              transform={`rotate(${30 * i} 210 180) translate(210 180)`}
+            />
+          ))}
+          <circle cx="210" cy="180" r="25" fill="url(#stipple)" />
+          <circle cx="210" cy="180" r="13" fill="#fffdf6" />
+        </g>
+        <circle class="parcel" r="6" fill="#ac4427" stroke="none" />
+      </g>
+      <g class="plate">
+        <rect x="68" y="81" rx="10" width="314" height="208" fill="url(#hatch)" />
+        <rect x="60" y="73" rx="10" width="314" height="208" fill="#fffdf6" />
+        <path d="M60 102H374M79 87h1m8 0h1m8 0h1M83 128h132m-132 13h76M83 164h107V254H83Z" />
+        <path d="M83 221l42-36 27 27 15-10 23 18v34H83Z" fill="url(#hatch)" />
+        <circle cx="155" cy="186" r="8" fill="#b34f2c" stroke="none" />
+        <path d="M213 170h86M213 182h60M213 194h76M213 206h36" />
+        <rect x="213" y="227" width="71" height="22" rx="11" fill="#ac4427" stroke="none" />
+        <g class="float">
+          <rect x="326" y="117" width="112" height="199" rx="18" fill="url(#hatch)" />
+          <rect x="320" y="111" width="112" height="199" rx="18" fill="#fffdf6" />
+          <path d="M364 123h24M363 298h26M334 143h84v72h-84Z" />
+          <path d="M334 190l32-26 22 22 11-9 19 13v25h-84Z" fill="url(#hatch)" />
+          <circle cx="390" cy="160" r="7" fill="#b34f2c" stroke="none" />
+          <path d="M334 232h84M334 243h47" />
+          <rect x="334" y="260" width="84" height="20" rx="10" fill="#ac4427" stroke="none" />
+        </g>
+      </g>
+    </svg>
+  </div>
+</section>
+<style>
+  .services {
+    gap: 5vw;
+    grid-template-columns: 1fr 1.12fr;
+  }
+  .services h2 {
+    font-size: min(5vw, 8.6vh);
+    text-wrap: pretty;
+  }
+  .service {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    width: 100%;
+    padding: 1.6vh 0;
+    column-gap: 1.5vw;
+    text-align: left;
+    border-top: 1px solid var(--line);
+  }
+  .service span:first-of-type {
+    font: 410 min(2.5vw, 4vh)/1.1 Newsreader;
+    letter-spacing: -0.035em;
+  }
+  .service .line {
+    grid-column: 2/-1;
+    font-size: clamp(14px, 1.1vw, 21px);
+    line-height: 1.4;
+    color: var(--muted);
+    margin-top: 5px;
+  }
+  .service :global(svg) {
+    opacity: var(--focus);
+    transform: translateX(calc((var(--focus) - 1) * -12px));
+  }
+  .service[aria-pressed='true'] {
+    color: var(--blue);
+  }
+  .service:has(+ .discuss) {
+    border-bottom: 1px solid var(--line);
+  }
+  .discuss {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 650;
+    min-height: 44px;
+    margin-top: 1vh;
+  }
+  .illustration svg {
+    display: block;
+    width: 100%;
+    max-height: 57vh;
+    overflow: visible;
+  }
+  .plate,
+  .float,
+  .dial {
+    transform-origin: 250px 180px;
+  }
+  .cog {
+    transform-origin: 210px 180px;
+  }
+  .barplot {
+    transform-origin: 0 234px;
+  }
+  .sound {
+    transform-origin: 0 180px;
+    stroke-linecap: butt;
+  }
+  .draw {
+    stroke-dasharray: 1;
+  }
+  @media (max-aspect-ratio: 10/11) {
+    .services {
+      grid-template-columns: 1fr;
+      gap: 1vh;
+    }
+    .illustration {
+      grid-row: 1;
+    }
+    .illustration svg {
+      height: 24vh;
+    }
+    .services h2 {
+      font-size: min(8.6vw, 5.4vh);
+      margin-bottom: 1.5vh;
+    }
+    .service {
+      column-gap: 3vw;
+      padding: 1.1vh 0;
+    }
+    .service span:first-of-type {
+      font-size: min(6vw, 3.4vh);
+    }
+    .service .line {
+      font-size: clamp(12px, 1.7vh, 16px);
+      margin-top: 2px;
+    }
+  }
+  @media (max-height: 700px) and (orientation: portrait) {
+    .illustration svg {
+      height: 19vh;
+    }
+    .service {
+      padding: 0.7vh 0;
+    }
+    .discuss {
+      margin: 0;
+    }
+  }
+  @media (max-height: 480px) and (orientation: landscape) {
+    .service .line {
+      font-size: 11px;
+      margin: 0;
+    }
+    .services h2 {
+      font-size: 6.6vh;
+    }
+    .discuss {
+      min-height: 30px;
+      margin: 0;
+      font-size: 12px;
+    }
+    .service {
+      padding: 1vh 0;
+    }
+  }
+</style>

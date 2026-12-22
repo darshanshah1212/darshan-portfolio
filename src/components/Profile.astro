@@ -1,0 +1,461 @@
+---
+import { Image } from 'astro:assets'
+import portrait from '../assets/darshan-shah.png'
+import Layout from './Layout.astro'
+import Icon from './Icon.astro'
+import {
+  person as me,
+  timeline,
+  projects,
+  stack,
+  services,
+  projectLinkIcon,
+  toolkit,
+  workflow,
+} from '../content'
+const { print = false } = Astro.props
+---
+
+<Layout title={(print ? 'Résumé' : 'Quick view') + ' — Darshan Shah'}>
+  <main class:list={['profile', { print }]}>
+    <nav>
+      <a href="/">
+        <Icon name="left" /> Portfolio
+      </a>
+      <a href="#work">Projects</a>
+      {print ? (
+        <>
+          {' '}
+          <a download href={me.resume}>
+            Résumé PDF <Icon name="download" />
+          </a>
+          <button class="pill" id="print">
+            Print
+          </button>
+        </>
+      ) : (
+        <a href={me.resume} class="pill" download aria-label="Download résumé (PDF)">
+          Résumé <Icon name="download" />
+        </a>
+      )}
+    </nav>
+    <div class="bio">
+      <div class="identity">
+        <span class="mono">
+          {me.role} <span>{me.location}</span>
+        </span>
+      </div>
+      <Image
+        class="portrait"
+        src={portrait}
+        alt={me.name}
+        width={340}
+        widths={[180, 340, 510, 680]}
+        sizes="(max-width: 600px) 90px, (max-width: 760px) 160px, (max-width: 1200px) 27vw, 320px"
+        format="webp"
+        quality={88}
+        loading="eager"
+      />
+      <div class="summary">
+        <h1>{me.name}</h1>
+        <p>
+          {print
+            ? me.summary
+            : 'I build AI features, APIs and dashboards at ' +
+              timeline[5][2] +
+              '. I also run an independent product with web and Android apps.'}
+        </p>
+        <div class="contactlinks">
+          <a href={'mailto:' + me.email}>{me.email}</a>{' '}
+          <a href={me.github}>
+            {print ? 'github.com/darshanshah1212' : 'GitHub'} <Icon name="out" />
+          </a>
+        </div>
+        {!print && (
+          <div class="profile-jumps">
+            <a href="#toolkit">
+              Tools &amp; workflow <Icon name="down" />
+            </a>
+            <a href="/resume/">
+              Printable résumé <Icon name="right" />
+            </a>
+          </div>
+        )}
+      </div>
+    </div>
+    {!print && (
+      <div id="toolkit" class="columns">
+        <section>
+          <h2>My toolkit</h2>
+          {toolkit.map((item) => (
+            <article>
+              <h3>
+                <Icon name={item.icon} /> {item.name}
+              </h3>
+              <p>{item.description}</p>
+              <ul>
+                {[...item.tools, ...item.extra].map((tool) => (
+                  <li>{tool}</li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </section>
+        <section>
+          <h2>My workflow</h2>
+          {workflow.map((item, i) => (
+            <article>
+              <h3>
+                <small>0{i + 1}</small> {item.name}
+              </h3>
+              <p>{item.description}</p>
+              <ul>
+                {item.tools.map((tool) => (
+                  <li>{tool}</li>
+                ))}
+              </ul>
+            </article>
+          ))}
+          <a class="pill" href="/?chapter=workflow">
+            <Icon name="start" /> Explore the walkthrough
+          </a>
+        </section>
+      </div>
+    )}
+    <div class="columns">
+      <div>
+        {!print && (
+          <section>
+            <h2>Services</h2>
+            {services.map(([name, description]) => (
+              <article>
+                <h3>{name}</h3>
+                <p>{description}</p>
+              </article>
+            ))}
+            <a href={'mailto:' + me.email} class="pill primary">
+              Discuss a project <Icon name="out" />
+            </a>
+          </section>
+        )}
+        <section>
+          <h2>Experience</h2>
+          {[5, 4, 3, 2].map((i) => (
+            <article>
+              <small>{timeline[i][0]}</small>
+              <h3>
+                {timeline[i][1]}
+                {i === 4 ? ' · Traxpend' : ''}
+              </h3>
+              <strong>{timeline[i][2]}</strong>
+              <p>{timeline[i][3]}</p>
+            </article>
+          ))}
+        </section>
+        {print && (
+          <section>
+            <h2>Technical expertise</h2>
+            {stack.map(([name, , tools]) => (
+              <p>
+                <strong>{name}</strong> &nbsp;{tools}
+              </p>
+            ))}
+            <p>
+              <strong>More tools</strong> &nbsp;JavaScript · WebSockets · Django Channels · SQLite · Git
+              · Postman · Vercel · Render
+            </p>
+          </section>
+        )}
+      </div>
+      <div>
+        <section id="work">
+          <h2>Featured projects</h2>
+          {projects.map((p) => (
+            <article>
+              <small>{p.date}</small>
+              <h3>
+                <a href={'/work/' + p.slug + '/'}>
+                  <Icon name={p.action.icon} /> {p.title}
+                </a>
+              </h3>
+              <p>
+                {p.overview} {print ? p.contribution : ''}
+              </p>
+              {p.links.map(([label, url]) => (
+                <a class="external" href={url}>
+                  <Icon name={projectLinkIcon(label)} />{' '}
+                  {print && label === 'Website' ? new URL(url).hostname : label}
+                </a>
+              ))}
+            </article>
+          ))}
+        </section>
+        <section>
+          <h2>Education &amp; achievements</h2>
+          {[0, 1, 6].map((i) => (
+            <article>
+              <small>{timeline[i][0]}</small>
+              <h3>{timeline[i][1]}</h3>
+              <strong>{timeline[i][2]}</strong>
+              <p>{timeline[i][3]}</p>
+            </article>
+          ))}
+        </section>
+      </div>
+    </div>
+  </main>
+  <script>
+    document.querySelector('#print')?.addEventListener('click', () => window.print())
+  </script>
+</Layout>
+<style>
+  .profile {
+    --accent: var(--blue);
+    max-width: 1400px;
+    padding: 24px 6vw 90px;
+    margin: auto;
+  }
+  nav,
+  .contactlinks {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+  nav a:first-child {
+    margin-right: auto;
+  }
+  .bio {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) min(30%, 320px);
+    align-items: center;
+    column-gap: 5vw;
+    padding: 46px 0 40px;
+  }
+  .identity {
+    align-self: end;
+  }
+  .identity .mono span::before {
+    content: '· ';
+  }
+  .summary {
+    align-self: start;
+  }
+  .bio .portrait {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 50%;
+  }
+  h1 {
+    font-size: clamp(48px, 8vw, 110px);
+    margin: 12px 0;
+  }
+  .bio p {
+    font-size: clamp(17px, 1.55vw, 24px);
+    max-width: 52ch;
+  }
+  p {
+    color: var(--muted);
+    margin: 6px 0;
+    line-height: 1.55;
+  }
+  small,
+  .mono,
+  .external,
+  .contactlinks {
+    color: var(--accent);
+  }
+  .contactlinks {
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    margin-top: 18px;
+  }
+  .profile-jumps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 22px;
+    margin-top: 15px;
+    font-size: 14px;
+    font-weight: 650;
+  }
+  #toolkit {
+    scroll-margin-top: 18px;
+  }
+  #toolkit h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  #toolkit h3 :global(svg),
+  #toolkit small {
+    color: var(--accent);
+  }
+  #toolkit ul {
+    display: flex;
+    flex-wrap: wrap;
+    list-style: none;
+    gap: 5px;
+    padding: 0;
+    margin: 10px 0 0;
+    font-size: 13px;
+  }
+  #toolkit li {
+    padding: 2px 7px;
+    background: #fffdf777;
+    border: 1px solid #61543d36;
+    border-radius: 5px;
+  }
+  .columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6vw;
+  }
+  section {
+    border-top: 1px solid var(--line);
+    padding: 24px 0;
+    break-inside: auto;
+  }
+  article {
+    margin: 28px 0;
+    break-inside: avoid;
+  }
+  h2 {
+    font-size: 30px;
+    margin-bottom: 22px;
+    break-after: avoid;
+  }
+  h3 {
+    font-size: 23px;
+    margin: 7px 0;
+    letter-spacing: -0.03em;
+  }
+  .external {
+    display: inline-block;
+    margin: 6px 20px 0 0;
+  }
+  .profile :global(.icon) {
+    width: 1em;
+    height: 1em;
+  }
+  .print {
+    background: #fff;
+    color: #151721;
+    --line: #15172144;
+    --accent: #1c46af;
+    --muted: #444c59;
+  }
+  @media screen and (max-width: 760px) {
+    .columns {
+      display: block;
+    }
+    .bio {
+      grid-template-columns: minmax(0, 1fr) 160px;
+      padding: 32px 0 24px;
+    }
+    .identity .mono span {
+      display: block;
+    }
+    .identity .mono span::before {
+      content: none;
+    }
+    nav {
+      font-size: 13px;
+      gap: 12px;
+    }
+  }
+  @media screen and (max-width: 600px) {
+    .bio {
+      grid-template-columns: 90px 1fr;
+      gap: 12px 18px;
+    }
+    .identity {
+      align-self: center;
+    }
+    .bio .portrait {
+      grid-area: 1 / 1;
+    }
+    .summary {
+      grid-column: 1 / -1;
+    }
+    .bio h1 {
+      font-size: clamp(43px, 12.5vw, 66px);
+    }
+  }
+  @media screen and (max-width: 360px) {
+    .print nav {
+      gap: 8px;
+      font-size: 12px;
+    }
+    .print nav .pill {
+      padding-inline: 10px;
+      font-size: inherit;
+    }
+  }
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+  @media print {
+    .profile {
+      font-size: 8.7pt;
+      background: white;
+      color: #151721;
+      --accent: #16388b;
+      --muted: #333;
+      --line: #bbb;
+      padding: 0;
+    }
+    nav,
+    .profile :global(.icon) {
+      display: none;
+    }
+    .bio {
+      grid-template-columns: 1fr 27mm;
+      column-gap: 6mm;
+      padding: 0 0 12pt;
+    }
+    .bio p {
+      font-size: 10pt;
+      max-width: none;
+    }
+    h1 {
+      font-size: 26pt;
+      margin: 4pt 0;
+    }
+    .contactlinks {
+      margin-top: 4pt;
+    }
+    .columns {
+      display: grid;
+      gap: 20pt;
+    }
+    h2 {
+      font-size: 14pt;
+      margin: 0 0 6pt;
+    }
+    h3 {
+      font-size: 11pt;
+      margin: 3pt 0;
+    }
+    section {
+      padding: 8pt 0 0;
+    }
+    article {
+      margin: 6pt 0;
+    }
+    small,
+    .mono {
+      font-size: 7pt;
+    }
+    p {
+      line-height: 1.3;
+      margin: 3pt 0;
+    }
+    .external {
+      margin: 0 8pt 0 0;
+    }
+  }
+</style>

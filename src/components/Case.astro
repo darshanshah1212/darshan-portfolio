@@ -1,0 +1,211 @@
+---
+import { projects, sections, projectLinkIcon } from '../content'
+import Icon from './Icon.astro'
+import ProjectLab from './ProjectLab.astro'
+import ProjectMock from './Mock.astro'
+import '../styles/detail.css'
+interface Props {
+  index: number
+}
+const { index } = Astro.props
+const p = projects[index]
+const copy = [
+  p.overview,
+  p.problem,
+  p.contribution,
+  '',
+  p.architecture,
+  p.challenge,
+  p.decision,
+  '',
+  p.outcome,
+]
+---
+
+<article class="case" data-case={index}>
+  <div class="casebar">
+    <span class="mono">
+      0{index + 1} / {p.title}
+    </span>
+    <a class="close pill" href={`/?work=${index}`}>
+      Close <Icon name="close" />
+    </a>
+  </div>
+  <div class="casegrid">
+    <nav aria-label="In this case study">
+      {sections.map((s, j) => (
+        <a href={'#part-' + j}>
+          <small>0{j + 1}</small>
+          {s}
+        </a>
+      ))}
+    </nav>
+    <div class="story">
+      <div class="casehero">
+        <div>
+          <span class="mono">
+            {p.role}
+            <br />
+            {p.date}
+          </span>
+          <h1>{p.title}</h1>
+          {p.status && <div class="case-status">{p.status}</div>}
+          <p>{p.hook}</p>
+          <div class="links">
+            <a href={p.action.target} class="pill primary">
+              <Icon name={p.action.icon} /> {p.action.label}
+            </a>
+            {p.links.map(([label, href]) => (
+              <a class="pill" target="_blank" href={href}>
+                <Icon name={projectLinkIcon(label)} /> {label === 'Website' ? 'Open website' : label}
+              </a>
+            ))}
+          </div>
+        </div>
+        {index === 0 ? (
+          <figure class="real-app">
+            <a
+              href="/traxpend-android.png"
+              target="_blank"
+              aria-label="Enlarge the Traxpend Android screen"
+            >
+              <img
+                src="/traxpend-android.png"
+                alt="Traxpend for Android showing a shared space with monthly spending and daily expenses"
+                width="1080"
+                height="2400"
+                loading="lazy"
+              />
+            </a>
+            <figcaption>
+              <a href={p.links[1][1]} target="_blank">
+                <Icon name="mobile" /> Traxpend for Android
+              </a>
+            </figcaption>
+          </figure>
+        ) : (
+          <ProjectMock index={index} />
+        )}
+      </div>
+      {sections.map((s, j) => (
+        <section id={'part-' + j} tabindex="-1">
+          <h2>
+            <small>0{j + 1}</small>
+            {s}
+          </h2>
+          {copy[j] && <p>{copy[j]}</p>}
+          {j === 0 && index < 2 && <ProjectLab index={index} />}
+          {j === 4 && index < 2 && (
+            <div class="pipeline">
+              {(index === 0
+                ? [
+                    ['Capture', 'Web + Android'],
+                    ['Validate', 'Django REST API'],
+                    ['Store', 'PostgreSQL'],
+                  ]
+                : [
+                    ['Ingest', 'Ad + earnings APIs'],
+                    ['Reconcile', 'Date, app, market'],
+                    ['Report', 'Dashboards'],
+                  ]
+              ).map(([action, tool], k) => (
+                <div>
+                  <small>
+                    0{k + 1} · {action}
+                  </small>
+                  <strong>{tool}</strong>
+                </div>
+              ))}
+            </div>
+          )}
+          {j === 3 && (
+            <ol>
+              {p.steps.map((step) => (
+                <li>{step}</li>
+              ))}
+            </ol>
+          )}
+          {j === 7 && (
+            <div class="demo" data-demo={index}>
+              <span class="mono">Sample data · Local simulation</span>
+              {index === 0 && (
+                <>
+                  <h3>Dinner · ₹600</h3>
+                  <p>
+                    One offline save is queued with request ID <code>DIN-01</code>. Reconnect, then send
+                    the same request again.
+                  </p>
+                  <output>Offline · 0 requests · 0 expenses</output>
+                  <div class="demo-actions">
+                    <button class="pill primary" data-retry>
+                      <Icon name="sync" /> <span>Reconnect &amp; save</span>
+                    </button>
+                    <button class="pill" data-reset>
+                      <Icon name="replay" /> Reset
+                    </button>
+                  </div>
+                </>
+              )}
+              {index === 1 && (
+                <>
+                  <h3>Ad spend · ₹1,200</h3>
+                  <p>Choose a revenue feed. Return on ad spend is revenue divided by spend.</p>
+                  <output>Return unavailable</output>
+                  <div class="demo-actions">
+                    {['Missing revenue', '₹900', '₹1,500'].map((s, k) => (
+                      <button
+                        class="pill"
+                        data-revenue={['', '900', '1500'][k]}
+                        aria-pressed={k === 0 ? 'true' : 'false'}
+                      >
+                        <Icon name={p.previewSteps[k][2]} /> {s}
+                      </button>
+                    ))}
+                  </div>
+                  <p>Missing means the feed hasn’t arrived. A reported ₹0 would mean a 0× return.</p>
+                </>
+              )}
+              {index === 2 && (
+                <>
+                  <h3>Recruiter dashboard</h3>
+                  <p>Follow a sample Python assessment from key verification through the last result.</p>
+                  <output>Valid key · Python · 0 of 2 topics complete</output>
+                  <div class="demo-actions">
+                    <button class="pill primary" data-exam>
+                      <Icon name="exam" /> Receive result
+                    </button>
+                    <button class="pill" data-switch>
+                      <Icon name="flag" /> Flag tab switch
+                    </button>
+                    <button class="pill" data-reset>
+                      <Icon name="replay" /> Reset
+                    </button>
+                  </div>
+                </>
+              )}
+              {index === 3 && (
+                <>
+                  <h3>Message delivery</h3>
+                  <p>Trace a sample message through a conversation. Each click advances one step.</p>
+                  <output>Sender · “Ready to review?”</output>
+                  <div class="demo-actions">
+                    <button class="pill primary" data-send>
+                      <Icon name="send" /> <span>Send message</span>
+                    </button>
+                    <button class="pill" data-reset>
+                      <Icon name="replay" /> Reset
+                    </button>
+                  </div>
+                </>
+              )}
+              <noscript>Enable JavaScript to change the sample.</noscript>
+            </div>
+          )}
+        </section>
+      ))}
+      <a class="pill primary" href="mailto:darshanshah.dev@gmail.com">
+        <Icon name="mail" /> Email Darshan
+      </a>
+    </div>
+  </div>
+</article>

@@ -1,0 +1,90 @@
+---
+interface Props {
+  index: number
+}
+const { index: i } = Astro.props
+---
+
+<figure class="mock" aria-label="Illustrative interface with sample data">
+  <div class="screen">
+    <div class="bar">
+      <i></i>
+      <i></i>
+      <i></i>
+      <strong>{['Household', 'Revenue Sensor', 'Interview Portal', 'Messages'][i]}</strong>
+    </div>
+    {i === 0 && (
+      <>
+        <small>Shared expenses</small>
+        <b>₹3,600</b>
+        <div class="splits">
+          <i></i>
+          <i></i>
+          <i></i>
+        </div>
+        {['Groceries', 'Electricity', 'Dinner'].map((s, j) => (
+          <div class="entry">
+            <em>{s[0]}</em>
+            {s}
+            <strong>{['₹1,800', '₹1,200', '₹600'][j]}</strong>
+          </div>
+        ))}
+      </>
+    )}
+    {i === 1 && (
+      <>
+        <small>Return on ad spend</small>
+        <b>1.25×</b>
+        <div class="chart">
+          {[47, 37, 68, 52, 63, 86, 80, 99, 87, 78, 89, 96].map((h, j) => (
+            <i style={`height:${h}%;--cost:${(j % 3) * 30 + 45}%`}></i>
+          ))}
+        </div>
+        <div class="entry">
+          ● Spend ₹1,200<strong>● Revenue ₹1,500</strong>
+        </div>
+      </>
+    )}
+    {i === 2 && (
+      <>
+        <small>Recruiter dashboard</small>
+        <b>Assessments</b>
+        {['Python', 'JavaScript', 'SQL'].map((s, j) => (
+          <div class="entry">
+            <em>0{j + 1}</em>
+            {s}
+            <strong>{['8 / 10', 'In progress', '9 / 10'][j]}</strong>
+          </div>
+        ))}
+        <div class="entry">
+          Tab switch flagged<strong>Review ↗</strong>
+        </div>
+      </>
+    )}
+    {i === 3 && (
+      <>
+        <small>● Online &nbsp; / &nbsp; Group chat</small>
+        <div class="bubble">Ready to review?</div>
+        <div class="bubble mine">Yes, send it over.</div>
+        <div class="bubble">Let’s start with the API.</div>
+        <div class="entry">
+          Write a message… <strong>↑</strong>
+        </div>
+      </>
+    )}
+  </div>
+  {i === 0 && (
+    <div class="phone">
+      <span></span>
+      <small>Traxpend</small>
+      <b>₹600</b>
+      <div class="audio">
+        {Array.from({ length: 23 }, (_, j) => (
+          <i style={`height:${15 + 78 * Math.sin(j * 1.78) ** 4}%`}></i>
+        ))}
+      </div>
+      Dinner · Voice note<strong>Split expense</strong>
+    </div>
+  )}
+  <figcaption>Illustration · Sample data{i === 0 ? ' · Web + Android' : ''}</figcaption>
+</figure>
