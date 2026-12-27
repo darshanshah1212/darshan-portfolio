@@ -377,7 +377,6 @@ try {
     if (width === 1440 || width === 390) {
       for (const route of [
         'quick',
-        'resume',
         'work/traxpend',
         'work/revenue-sensor',
         'work/interview-portal',

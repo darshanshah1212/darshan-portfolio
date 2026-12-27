@@ -40,9 +40,6 @@ const mail = 'mailto:' + me.email
         <a class="quick" href="/quick/">
           Quick view
         </a>
-        <a class="cv" href={me.resume} download aria-label="Download résumé (PDF)">
-          Résumé <Icon name="download" />
-        </a>
       </nav>
       <div class="hire">
         {me.available && <span>Open to work</span>}
@@ -224,11 +221,11 @@ const mail = 'mailto:' + me.email
           <span aria-live="polite">Copy email</span>
           <Icon name="copy" />
         </button>
-        <a href={me.github}>
+        <a href={me.github} target="_blank" rel="noopener noreferrer">
           GitHub <Icon name="out" />
         </a>
-        <a class="cv" href={me.resume} download aria-label="Download résumé (PDF)">
-          Résumé <Icon name="download" />
+        <a href={me.linkedin} target="_blank" rel="noopener noreferrer">
+          LinkedIn <Icon name="out" />
         </a>
       </div>
       <button id="replay" data-seek="0">
@@ -258,8 +255,11 @@ const mail = 'mailto:' + me.email
     </nav>
     <div class="shortcuts">
       <a href="/quick/">Quick view</a>
-      <a href={me.resume} download>
-        Download résumé <Icon name="download" />
+      <a href={me.github} target="_blank" rel="noopener noreferrer">
+        GitHub <Icon name="out" />
+      </a>
+      <a href={me.linkedin} target="_blank" rel="noopener noreferrer">
+        LinkedIn <Icon name="out" />
       </a>
       <a href={mail}>
         Email <Icon name="out" />

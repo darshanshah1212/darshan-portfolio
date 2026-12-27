@@ -1,6 +1,6 @@
 import { chromium } from 'playwright-core'
 import assert from 'node:assert/strict'
-import { readFile, mkdir } from 'node:fs/promises'
+import { mkdir } from 'node:fs/promises'
 import { person, projects } from '../src/content.ts'
 const dir = process.env.DIR || 'tmp/pip'
 const url = process.env.URL || 'http://127.0.0.1:4322/'
@@ -24,31 +24,25 @@ try {
       await p.press('#pip-query', 'Enter')
       return p.locator('#pip-log p').last().innerText()
     }
-    const pdf = async (locator) => {
-      const event = p.waitForEvent('download')
-      await locator.click()
-      const download = await event
-      assert.equal(download.suggestedFilename(), person.resume.slice(1))
-      assert((await readFile(await download.path())).equals(await readFile('public' + person.resume)))
-    }
     await p.goto(url, { waitUntil: 'networkidle' })
     await shot('home')
-    if (width === 1440) await pdf(p.locator('header .cv'))
-    else {
-      await p.click('#menu')
-      await pdf(p.locator('.shortcuts [download]'))
-      await p.keyboard.press('Escape')
-    }
     await p.click('#pip-launch')
     await shot('welcome')
     assert.match(await send('Who is Darshan?'), /Surat/)
+    assert.match(await send('Why should we hire you?'), /10 external APIs/)
+    assert.match(await send('What are your production metrics?'), /911\+ expense records/)
     assert.match(await send('What is his stack?'), /Python/)
     await shot('chat')
     assert.match(await send('Where can I download Traxpend?'), /Google Play/)
+    assert.match(await send('How many users does Traxpend have?'), /81 registered accounts/)
     assert.match(await send('How does it sync offline?'), /request ID/)
     assert.match(await send('I want to hire Darshan'), /gmail/)
-    assert.match(await send('Can I download his résumé?'), /résumé/)
-    await pdf(p.locator('#pip-log a[download]').last())
+    assert.match(await send('Can I download his résumé?'), /tailors his résumé/)
+    assert.match(await send('Do you know Rust?'), /learns fast and ships end-to-end/)
+    assert.equal(
+      await p.locator('#pip-log a').evaluateAll((as, url) => as.some((a) => a.href === url), person.linkedin),
+      true,
+    )
     await p.keyboard.press('Escape')
     assert.equal(await p.evaluate(() => document.activeElement.id), 'pip-launch')
     await p.click('header [data-section="5"]')
@@ -89,16 +83,17 @@ try {
       assert.equal(await p.locator('#guide:not(.compact)').count(), 1)
     }
     await p.goto(url + 'quick/', { waitUntil: 'networkidle' })
-    await pdf(p.locator('.profile nav [download]'))
-    await p.goto(url + 'resume/', { waitUntil: 'networkidle' })
-    await pdf(p.locator('.profile nav [download]'))
+    assert.equal(
+      await p.locator('.contactlinks a').evaluateAll((as, url) => as.some((a) => a.href === url), person.linkedin),
+      true,
+    )
     await p.goto(url + 'work/traxpend/', { waitUntil: 'networkidle' })
     await p.click('#pip-launch')
     await p.keyboard.press('Escape')
     await p.waitForSelector('#pip-chat', { state: 'hidden' })
     assert.match(p.url(), /work\/traxpend/)
     assert.deepEqual(errors, [])
-    console.log(width, height, 'chat, direct project, guides, PDF, labs passed')
+    console.log(width, height, 'chat, direct project, guides, LinkedIn, labs passed')
     await p.close()
   }
 } finally {

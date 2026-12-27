@@ -1,13 +1,14 @@
 export const person = {
   name: 'Darshan Shah',
-  role: 'AI Product Developer',
+  role: 'Solutions Engineer · Technical Implementation · AI Product Developer',
   location: 'Surat, Gujarat, India',
   email: 'darshanshah.dev@gmail.com',
-  resume: '/Darshan-Shah-Resume.pdf',
   github: 'https://github.com/darshanshah1212',
+  linkedin: 'https://www.linkedin.com/in/darshan-m-shah-838093458/',
   intro: 'I build AI products, from the first Python API to the screen in your hand.',
   available: true,
-  availability: 'I’m open to AI product and full-stack roles. Have a project in mind? Let’s talk.',
+  availability:
+    'Open to Solutions Engineering, Technical Implementation, AI Product, and Full-Stack roles (Remote Worldwide — APAC & US Overlap).',
   summary:
     'I build web and mobile products with Python, Django and React. My work spans speech and image processing, data validation and the interfaces people use to check the results.',
 }
@@ -113,7 +114,7 @@ export const timeline = [
   ],
   [
     'April 2026–Present',
-    person.role,
+    'AI Product Developer',
     'Vasundhara Solutions Lab LLP',
     'Built reporting pipelines and dashboards that help publishers compare costs and earnings.',
   ],
@@ -146,9 +147,17 @@ export const projects = [
   {
     slug: 'traxpend',
     action: { icon: 'split', label: 'Try a split', target: '#part-0' } as const,
-    teaser: 'My own product, live on web and Android.',
+    teaser:
+      'Gemini OCR + Whisper voice with validation fallback, offline sync with idempotent request IDs, and 18 → 3 SQL query optimization.',
     cta: 'Explore Traxpend',
-    status: 'Live with real users',
+    status: 'Live · 81 registered accounts (73% active) · 911+ expense records',
+    metrics: [
+      ['81 accounts (73% active)', 'Registered production users'],
+      ['911+ expense records', 'Logged across web & Android'],
+      ['18 → 3 SQL queries', 'Household summary query optimization'],
+      ['Gemini OCR + Whisper', 'Voice & receipt capture with validation fallback'],
+      ['Idempotent request IDs', 'Conflict-safe offline sync'],
+    ] as const,
     previewSteps: [
       ['Voice note', 'Dinner, six hundred rupees.', 'mic'],
       ['Split bill', 'Three shares of ₹300, ₹200 and ₹100.', 'split'],
@@ -167,31 +176,37 @@ export const projects = [
       ],
     ],
     overview:
-      'I founded Traxpend and launched it on the web and Android. People use it to track personal budgets, split shared bills and settle balances. They can type, scan a receipt or log an expense by voice with Pro.',
+      'I founded Traxpend and launched it on the web and Android, serving 81 registered accounts (73% active) and 911+ expense records. People use it to track personal budgets, split shared bills and settle balances by typing, scanning receipts with Gemini OCR, or logging expenses by voice with Whisper.',
     problem:
       'A bill can be split unevenly, repaid in stages and entered from a phone with no connection. A wrong payer or duplicate entry changes everyone’s balance.',
     contribution:
-      'I built both clients, the shared API, AI capture and settlement logic. I used React and TypeScript on the web and React Native with Expo on Android.',
+      'I built both clients, the shared API, AI capture with validation fallback, offline sync with idempotent request IDs, and the 18 → 3 SQL query optimization. I used React and TypeScript on the web and React Native with Expo on Android.',
     steps: [
-      'Whisper transcribes a voice note. A language model returns the amount, date, payer and category as structured data.',
-      'For receipts, Gemini reads the merchant and total. If that fails, a second vision model runs through Groq. Manual entry is always available.',
-      'Before the record is saved, the payer and category are checked against that household’s records. The settlement calculation accounts for unequal shares and partial repayments.',
+      'Whisper transcribes a voice note and a language model extracts the amount, date, payer and category as structured data with a validation fallback.',
+      'For receipts, Gemini OCR reads the merchant and total. If validation flags an uncertainty or the scan fails, a secondary vision model runs through Groq and manual entry is always available.',
+      'Before saving, the payer and category are checked against that household’s records. The settlement calculation accounts for unequal shares and partial repayments.',
     ],
     architecture:
-      'Both clients use a Django REST API backed by PostgreSQL. The AI budget assistant answers from monthly household totals that I calculate by category and member with the Django ORM. On Android, I verify subscriptions through the Google Play Developer API and check purchase ownership before unlocking paid features.',
+      'Both clients use a Django REST API backed by PostgreSQL, where optimizing household summary endpoints cut database queries from 18 down to 3 (18 → 3 SQL query optimization). The AI budget assistant answers from monthly household totals calculated by category and member via the Django ORM. On Android, subscriptions are verified through the Google Play Developer API before unlocking paid features.',
     challenge:
       'Speech can mix languages, numerals and relative dates. Separately, losing connectivity after sending a save leaves the device unsure whether it succeeded.',
     decision:
-      'I wrote a fallback parser for Hindi and Gujarati numerals and expressions like “yesterday.” Offline saves reuse a unique request ID on every retry. Version checks flag a conflicting edit if the server record has changed since the device last read it.',
+      'I paired Gemini OCR + Whisper voice with validation fallback, including a parser for Hindi and Gujarati numerals and relative dates like “yesterday.” Offline saves reuse idempotent request IDs on every retry, while version checks flag conflicting edits if the server record changed.',
     outcome:
-      'I launched the web and Android apps. Households can record expenses offline, sync them and see who still owes whom.',
+      'Live in production with 81 registered accounts (73% active) and 911+ expense records across web and Android, backed by an 18 → 3 SQL query optimization, Gemini OCR + Whisper voice with validation fallback, and offline sync with idempotent request IDs.',
   },
   {
     slug: 'revenue-sensor',
     action: { icon: 'chart', label: 'Try the simulator', target: '#part-0' } as const,
-    teaser: 'I built the reporting system end to end, from platform APIs to dashboards.',
+    teaser:
+      '10 external APIs integrated, 50 currencies with daily historical FX rates, and 8 automated anomaly checks per sync.',
     cta: 'Inside Revenue Sensor',
     status: 'SaaS · Vasundhara Solutions Lab LLP',
+    metrics: [
+      ['10 external APIs', 'Ad spend & monetization feeds integrated'],
+      ['50 currencies', 'Daily historical FX rates retained'],
+      ['8 anomaly checks / sync', 'Automated data integrity verification'],
+    ] as const,
     previewSteps: [
       ['Missing', 'Revenue is missing. Return on ₹1,200 of spend is unavailable.', 'missing'],
       ['₹900', 'Return on ad spend is 0.75 times.', 'loss'],
@@ -199,28 +214,28 @@ export const projects = [
     ] as const,
     title: 'Revenue Sensor',
     hook: 'Did the ads lose money, or is the revenue report late?',
-    role: person.role,
+    role: 'AI Product Developer',
     date: 'May 2026–Present',
     links: [['Website', 'https://revenuesensor.com/']],
     overview:
-      'Revenue Sensor is a SaaS product in the Scale Sensor suite at Vasundhara Solutions Lab LLP. In May 2026 I began building its reporting workflow for publishers, marketers and finance teams.',
+      'Revenue Sensor is a SaaS product in the Scale Sensor suite at Vasundhara Solutions Lab LLP. In May 2026 I began building its reporting workflow—integrating 10 external APIs, 50 currencies with daily historical FX rates, and 8 automated anomaly checks per sync for publishers, marketers and finance teams.',
     problem:
       'Ad platforms and app stores report at different times. Treating a late earnings feed as zero can make a profitable campaign look like a loss.',
     contribution:
-      'I built the reporting system end to end, from platform API integrations and data pipelines to daily profit reports, dashboards and a simulator for comparing budget allocations.',
+      'I built the reporting system end to end: 10 external API integrations, multi-currency FX normalization across 50 currencies, 8 automated anomaly checks per sync, daily profit pipelines, dashboards and a budget simulator.',
     steps: [
-      'Collect costs from Google Ads, Meta Ads, TikTok Ads and Apple Search Ads.',
-      'Collect earnings from Google Play, App Store Connect and AdMob. Align reporting periods across time zones and apply stored daily exchange rates.',
-      'Match spend and earnings by app, country and date. Flag missing feeds separately before calculating return on ad spend.',
+      'Ingest spend and earnings from 10 external APIs across ad networks and app stores including Google Ads, Meta Ads, TikTok Ads, Apple Search Ads, Google Play, App Store Connect and AdMob.',
+      'Align reporting periods across time zones and convert across 50 currencies using stored daily historical FX rates.',
+      'Run 8 automated anomaly checks per sync to flag missing or inconsistent feeds before matching spend and earnings by app, country and date.',
     ],
     architecture:
-      'Platform APIs feed the reporting backend directly. Publishers can compare results across markets without adding an SDK to their apps.',
+      'Ten external platform APIs feed the reporting backend directly, running 8 automated anomaly checks on every sync alongside a daily historical FX rate store covering 50 currencies so publishers can compare results across markets without adding an SDK.',
     challenge:
       'Midnight falls at different times in different markets. Recalculating older figures at today’s exchange rate would also change historical profit.',
     decision:
-      'I aligned reporting windows and retained daily currency rates. A missing feed leaves the return unavailable. A confirmed zero with positive spend produces a real 0× return.',
+      'I aligned reporting windows, retained daily historical FX rates across 50 currencies, and enforced 8 automated anomaly checks per sync. A missing feed leaves the return unavailable; a confirmed zero with positive spend produces a real 0× return.',
     outcome:
-      'The shipped dashboards let teams identify reporting gaps and compare channels and potential budgets using the same reporting periods.',
+      'Shipped to production with 10 external APIs integrated, 50 currencies using daily historical FX rates, and 8 automated anomaly checks per sync so teams spot reporting gaps immediately.',
   },
   {
     slug: 'interview-portal',

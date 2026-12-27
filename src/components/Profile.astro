@@ -7,37 +7,23 @@ import {
   person as me,
   timeline,
   projects,
-  stack,
   services,
   projectLinkIcon,
   toolkit,
   workflow,
 } from '../content'
-const { print = false } = Astro.props
 ---
 
-<Layout title={(print ? 'Résumé' : 'Quick view') + ' — Darshan Shah'}>
-  <main class:list={['profile', { print }]}>
+<Layout title={'Quick view — Darshan Shah'}>
+  <main class="profile">
     <nav>
       <a href="/">
         <Icon name="left" /> Portfolio
       </a>
       <a href="#work">Projects</a>
-      {print ? (
-        <>
-          {' '}
-          <a download href={me.resume}>
-            Résumé PDF <Icon name="download" />
-          </a>
-          <button class="pill" id="print">
-            Print
-          </button>
-        </>
-      ) : (
-        <a href={me.resume} class="pill" download aria-label="Download résumé (PDF)">
-          Résumé <Icon name="download" />
-        </a>
-      )}
+      <a href={'mailto:' + me.email} class="pill">
+        Contact <Icon name="out" />
+      </a>
     </nav>
     <div class="bio">
       <div class="identity">
@@ -59,85 +45,78 @@ const { print = false } = Astro.props
       <div class="summary">
         <h1>{me.name}</h1>
         <p>
-          {print
-            ? me.summary
-            : 'I build AI features, APIs and dashboards at ' +
-              timeline[5][2] +
-              '. I also run an independent product with web and Android apps.'}
+          {'I build AI features, APIs and dashboards at ' +
+            timeline[5][2] +
+            '. I also run an independent product with web and Android apps.'}
         </p>
+        {me.available && <p class="availability">{me.availability}</p>}
         <div class="contactlinks">
           <a href={'mailto:' + me.email}>{me.email}</a>{' '}
-          <a href={me.github}>
-            {print ? 'github.com/darshanshah1212' : 'GitHub'} <Icon name="out" />
+          <a href={me.github} target="_blank" rel="noopener noreferrer">
+            GitHub <Icon name="out" />
+          </a>{' '}
+          <a href={me.linkedin} target="_blank" rel="noopener noreferrer">
+            LinkedIn <Icon name="out" />
           </a>
         </div>
-        {!print && (
-          <div class="profile-jumps">
-            <a href="#toolkit">
-              Tools &amp; workflow <Icon name="down" />
-            </a>
-            <a href="/resume/">
-              Printable résumé <Icon name="right" />
-            </a>
-          </div>
-        )}
+        <div class="profile-jumps">
+          <a href="#toolkit">
+            Tools &amp; workflow <Icon name="down" />
+          </a>
+        </div>
       </div>
     </div>
-    {!print && (
-      <div id="toolkit" class="columns">
-        <section>
-          <h2>My toolkit</h2>
-          {toolkit.map((item) => (
-            <article>
-              <h3>
-                <Icon name={item.icon} /> {item.name}
-              </h3>
-              <p>{item.description}</p>
-              <ul>
-                {[...item.tools, ...item.extra].map((tool) => (
-                  <li>{tool}</li>
-                ))}
-              </ul>
-            </article>
-          ))}
-        </section>
-        <section>
-          <h2>My workflow</h2>
-          {workflow.map((item, i) => (
-            <article>
-              <h3>
-                <small>0{i + 1}</small> {item.name}
-              </h3>
-              <p>{item.description}</p>
-              <ul>
-                {item.tools.map((tool) => (
-                  <li>{tool}</li>
-                ))}
-              </ul>
-            </article>
-          ))}
-          <a class="pill" href="/?chapter=workflow">
-            <Icon name="start" /> Explore the walkthrough
-          </a>
-        </section>
-      </div>
-    )}
+    <div id="toolkit" class="columns">
+      <section>
+        <h2>My toolkit</h2>
+        {toolkit.map((item) => (
+          <article>
+            <h3>
+              <Icon name={item.icon} /> {item.name}
+            </h3>
+            <p>{item.description}</p>
+            <ul>
+              {[...item.tools, ...item.extra].map((tool) => (
+                <li>{tool}</li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </section>
+      <section>
+        <h2>My workflow</h2>
+        {workflow.map((item, i) => (
+          <article>
+            <h3>
+              <small>0{i + 1}</small> {item.name}
+            </h3>
+            <p>{item.description}</p>
+            <ul>
+              {item.tools.map((tool) => (
+                <li>{tool}</li>
+              ))}
+            </ul>
+          </article>
+        ))}
+        <a class="pill" href="/?chapter=workflow">
+          <Icon name="start" /> Explore the walkthrough
+        </a>
+      </section>
+    </div>
     <div class="columns">
       <div>
-        {!print && (
-          <section>
-            <h2>Services</h2>
-            {services.map(([name, description]) => (
-              <article>
-                <h3>{name}</h3>
-                <p>{description}</p>
-              </article>
-            ))}
-            <a href={'mailto:' + me.email} class="pill primary">
-              Discuss a project <Icon name="out" />
-            </a>
-          </section>
-        )}
+        <section>
+          <h2>Services</h2>
+          {services.map(([name, description]) => (
+            <article>
+              <h3>{name}</h3>
+              <p>{description}</p>
+            </article>
+          ))}
+          <a href={'mailto:' + me.email} class="pill primary">
+            Discuss a project <Icon name="out" />
+          </a>
+        </section>
         <section>
           <h2>Experience</h2>
           {[5, 4, 3, 2].map((i) => (
@@ -152,20 +131,6 @@ const { print = false } = Astro.props
             </article>
           ))}
         </section>
-        {print && (
-          <section>
-            <h2>Technical expertise</h2>
-            {stack.map(([name, , tools]) => (
-              <p>
-                <strong>{name}</strong> &nbsp;{tools}
-              </p>
-            ))}
-            <p>
-              <strong>More tools</strong> &nbsp;JavaScript · WebSockets · Django Channels · SQLite · Git
-              · Postman · Vercel · Render
-            </p>
-          </section>
-        )}
       </div>
       <div>
         <section id="work">
@@ -178,13 +143,17 @@ const { print = false } = Astro.props
                   <Icon name={p.action.icon} /> {p.title}
                 </a>
               </h3>
-              <p>
-                {p.overview} {print ? p.contribution : ''}
-              </p>
+              <p>{p.overview}</p>
+              {'metrics' in p && p.metrics && (
+                <ul class="metric-chips">
+                  {p.metrics.map(([value]) => (
+                    <li>{value}</li>
+                  ))}
+                </ul>
+              )}
               {p.links.map(([label, url]) => (
-                <a class="external" href={url}>
-                  <Icon name={projectLinkIcon(label)} />{' '}
-                  {print && label === 'Website' ? new URL(url).hostname : label}
+                <a class="external" href={url} target="_blank" rel="noopener noreferrer">
+                  <Icon name={projectLinkIcon(label)} /> {label}
                 </a>
               ))}
             </article>
@@ -308,6 +277,26 @@ const { print = false } = Astro.props
     border: 1px solid #61543d36;
     border-radius: 5px;
   }
+  .bio p.availability {
+    font-size: clamp(14px, 1.05vw, 17px);
+    color: var(--paper);
+    margin-top: 12px;
+  }
+  .metric-chips {
+    display: flex;
+    flex-wrap: wrap;
+    list-style: none;
+    gap: 5px;
+    padding: 0;
+    margin: 10px 0 4px;
+    font-size: 13px;
+  }
+  .metric-chips li {
+    padding: 2px 8px;
+    background: #fffdf777;
+    border: 1px solid #61543d36;
+    border-radius: 5px;
+  }
   .columns {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -348,7 +337,27 @@ const { print = false } = Astro.props
     --muted: #444c59;
   }
   @media screen and (max-width: 760px) {
-    .columns {
+    .bio p.availability {
+    font-size: clamp(14px, 1.05vw, 17px);
+    color: var(--paper);
+    margin-top: 12px;
+  }
+  .metric-chips {
+    display: flex;
+    flex-wrap: wrap;
+    list-style: none;
+    gap: 5px;
+    padding: 0;
+    margin: 10px 0 4px;
+    font-size: 13px;
+  }
+  .metric-chips li {
+    padding: 2px 8px;
+    background: #fffdf777;
+    border: 1px solid #61543d36;
+    border-radius: 5px;
+  }
+  .columns {
       display: block;
     }
     .bio {
@@ -428,7 +437,27 @@ const { print = false } = Astro.props
     .contactlinks {
       margin-top: 4pt;
     }
-    .columns {
+    .bio p.availability {
+    font-size: clamp(14px, 1.05vw, 17px);
+    color: var(--paper);
+    margin-top: 12px;
+  }
+  .metric-chips {
+    display: flex;
+    flex-wrap: wrap;
+    list-style: none;
+    gap: 5px;
+    padding: 0;
+    margin: 10px 0 4px;
+    font-size: 13px;
+  }
+  .metric-chips li {
+    padding: 2px 8px;
+    background: #fffdf777;
+    border: 1px solid #61543d36;
+    border-radius: 5px;
+  }
+  .columns {
       display: grid;
       gap: 20pt;
     }

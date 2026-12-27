@@ -661,8 +661,9 @@ header nav .jump[aria-current]:after {
 }
 .shortcuts {
   justify-content: center;
-  gap: 26px;
-  padding: 0 0 40px;
+  flex-wrap: wrap;
+  gap: 14px 26px;
+  padding: 0 20px 40px;
   font-size: 14px;
 }
 @media (max-width: 1080px) {
@@ -679,9 +680,21 @@ header nav .jump[aria-current]:after {
     display: none;
   }
 }
+@media (max-width: 760px) {
+  .eyebrow {
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    letter-spacing: 0.11em;
+    line-height: 1.4;
+    padding-inline: 2vw;
+  }
+  .eyebrow:before,
+  .eyebrow:after {
+    display: none;
+  }
+}
 @media (max-width: 660px) {
-  header .quick,
-  header .cv {
+  header .quick {
     display: none;
   }
   header nav {
@@ -709,8 +722,7 @@ header nav .jump[aria-current]:after {
   header .jump {
     display: none;
   }
-  header .quick,
-  header .cv {
+  header .quick {
     display: flex;
   }
 }
@@ -924,11 +936,6 @@ header,
 }
 @media (max-width: 430px) {
   header .place {
-    display: none;
-  }
-}
-@media (max-width: 660px) and (scripting: none) {
-  header .cv {
     display: none;
   }
 }

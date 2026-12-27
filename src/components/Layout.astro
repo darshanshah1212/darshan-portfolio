@@ -4,7 +4,9 @@ import { person } from '../content'
 import '../styles/base.css'
 import font from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url'
 const { title = person.name + ' — ' + person.role, description = person.summary } = Astro.props
-const url = new URL(Astro.url.pathname, Astro.site)
+const siteUrl = Astro.site ?? new URL('https://portfolio.darshanshah.workers.dev/')
+const url = new URL(Astro.url.pathname, siteUrl)
+const coverImage = new URL('/cover.jpg', siteUrl)
 ---
 
 <!doctype html>
@@ -21,8 +23,9 @@ const url = new URL(Astro.url.pathname, Astro.site)
     <meta property="og:type" content="website" />
     <meta property="og:url" content={url} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={new URL('/cover.jpg', Astro.site)} />
+    <meta property="og:image" content={coverImage} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={coverImage} />
     <script
       type="application/ld+json"
       set:html={JSON.stringify({
@@ -30,9 +33,9 @@ const url = new URL(Astro.url.pathname, Astro.site)
         '@type': 'Person',
         name: person.name,
         jobTitle: person.role,
-        url: Astro.site,
+        url: siteUrl,
         email: person.email,
-        sameAs: [person.github],
+        sameAs: [person.github, person.linkedin],
         homeLocation: person.location,
         knowsAbout: ['Python', 'Generative AI', 'Django', 'React Native'],
       })}
@@ -40,6 +43,6 @@ const url = new URL(Astro.url.pathname, Astro.site)
   </head>
   <body>
     <slot />
-    {Astro.url.pathname.replace(/\/$/, '') !== '/resume' && <Guide />}
+    <Guide />
   </body>
 </html>
